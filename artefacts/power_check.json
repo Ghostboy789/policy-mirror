@@ -1,0 +1,9 @@
+{
+  "scored_half_rows": 21175,
+  "expected_test_rows": 41781,
+  "half_agreement": 91.11,
+  "half_kappa": 0.475,
+  "expected_agreement_halfwidth_points": 0.485,
+  "expected_kappa_halfwidth": 0.0172,
+  "trips": false
+}
