@@ -2,6 +2,8 @@
 
 One US bank's mortgage approve/deny decisions for 2024, rebuilt as six readable rules from public HMDA data, then tested once on the bank's 2025 decisions, with a breakdown of where the rules and the bank disagree by income band and by race.
 
+Site: [policy-mirror-eight.vercel.app](https://policy-mirror-eight.vercel.app)
+
 **Result: PASS.** The six rules agreed with U.S. Bank on 91.86% of its 41,781 in-scope 2025 decisions (95% interval 91.36% to 92.33%, county bootstrap), with Cohen's kappa 0.48 (0.46 to 0.50). The bar, set in [`PLAN.md`](PLAN.md) before the 2025 file was downloaded, was at least 90.0% agreement, the interval's low end at least 89.0%, and kappa's low end at least 0.40.
 
 Read it against the floor: approving everyone scores 89.40%, and a single cut (deny if DTI is 50% or more) scores 91.77%. The policy is close to two lines: deny if DTI is 50% or more or income is $28k or less. Among applicants those rules would approve, the bank denied 16.82% of Black applicants against 5.88% of White applicants, and 11.88% of low-income applicants against 5.06% of upper-income ones. The bank's own reasons for those denials are mostly collateral, credit history and unverifiable information, which public HMDA does not record. So the gaps show where a fair-lending review would look first. They are not a finding of discrimination. Details: [`docs/FINDINGS.md`](docs/FINDINGS.md), [`artefacts/holdout_result.json`](artefacts/holdout_result.json), [`artefacts/fairness.json`](artefacts/fairness.json).
