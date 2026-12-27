@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Mirror: one bank&#x27;s mortgage policy as six rules</title>
+<meta name="description" content="Six rules fitted on U.S. Bank&#x27;s 2024 HMDA decisions agreed on 91.9% of 2025 decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead"><a class="mark" href="index.html">Policy Mirror</a><nav><a href="index.html" aria-current="page">Result</a><a href="method.html">Method</a></nav></header>
+<main>
+
+<section class="lede">
+<p class="kicker">U.S. Bank mortgage decisions · rules fitted on 2024 · tested once on 2025</p>
+<h1>Six rules agreed with the bank on <span class="big">91.9%</span> of 41,781
+decisions a year later.</h1>
+<p class="verdict"><strong>PASS</strong> against a bar set before the 2025 file was downloaded:
+at least 90.0% agreement, the interval's low end at least 89.0%, kappa's low end at least 0.40.
+Interval 91.36% to 92.33% (county bootstrap);
+kappa 0.48 (0.46 to 0.50).</p>
+<p class="caveat">Read it against the floor: approving everyone scores 89.4%, because the bank denied only
+10.6%. The rules add +2.5 points, and one
+DTI cut does nearly all of that.</p>
+</section>
+
+<section class="policy" aria-labelledby="policy-h">
+<h2 id="policy-h">The policy, as six rules</h2>
+<p class="col">A tree with at most six leaves, fitted once on 42,349 applications from 2024, using only
+facts the bank had before it decided. No race, sex, age or location. In plain words: <strong>deny if DTI is 50% or
+more, or income is $28k or less; otherwise approve.</strong></p>
+<div class="table-wrap"><table class="rules">
+<thead><tr><th scope="col">#</th><th scope="col">Rule</th><th scope="col">Says</th><th scope="col" class="num">2024
+rows</th><th scope="col" class="num">Bank denied</th><th scope="col" class="num">2025 rows</th><th scope="col"
+class="num">Bank denied</th></tr></thead>
+<tbody>
+<tr class="deny" data-node="3"><th scope="row">1</th><td class="cond">DTI under 50%, income at most $28k</td><td class="say">deny</td><td class="num" data-l="2024 rows">482</td><td class="num" data-l="denied">56.6%</td><td class="num" data-l="2025 rows">433</td><td class="num" data-l="denied">54.0%</td></tr>
+<tr class="approve" data-node="5"><th scope="row">2</th><td class="cond">DTI under 50%, income above $28k, purpose is home purchase or refinance</td><td class="say">approve</td><td class="num" data-l="2024 rows">36,537</td><td class="num" data-l="denied">6.3%</td><td class="num" data-l="2025 rows">35,406</td><td class="num" data-l="denied">5.7%</td></tr>
+<tr class="approve" data-node="6"><th scope="row">3</th><td class="cond">DTI under 50%, income above $28k, purpose is cash-out refinance</td><td class="say">approve</td><td class="num" data-l="2024 rows">3,027</td><td class="num" data-l="denied">21.7%</td><td class="num" data-l="2025 rows">3,698</td><td class="num" data-l="denied">15.4%</td></tr>
+<tr class="deny" data-node="9"><th scope="row">4</th><td class="cond">DTI 50% or more, property value at most $1,540,000, loan type is conventional</td><td class="say">deny</td><td class="num" data-l="2024 rows">1,231</td><td class="num" data-l="denied">94.0%</td><td class="num" data-l="2025 rows">1,133</td><td class="num" data-l="denied">92.5%</td></tr>
+<tr class="deny" data-node="10"><th scope="row">5</th><td class="cond">DTI 50% or more, property value above $1,540,000, loan type is conventional</td><td class="say">deny</td><td class="num" data-l="2024 rows">438</td><td class="num" data-l="denied">62.1%</td><td class="num" data-l="2025 rows">562</td><td class="num" data-l="denied">55.3%</td></tr>
+<tr class="deny" data-node="8"><th scope="row">6</th><td class="cond">DTI 50% or more, loan type is FHA or VA or USDA</td><td class="say">deny</td><td class="num" data-l="2024 rows">634</td><td class="num" data-l="denied">54.4%</td><td class="num" data-l="2025 rows">549</td><td class="num" data-l="denied">47.0%</td></tr>
+</tbody></table></div>
+
+<form class="try" id="try" aria-describedby="try-out">
+<p class="try-h">Run an applicant through the rules</p>
+<label>DTI <select name="dti">
+<option value="15">under 20%</option><option value="25">20–29%</option><option value="33">30–35%</option>
+<option value="40" selected>36–49%</option><option value="55">50–60%</option><option value="65">over 60%</option>
+</select></label>
+<label>Income, $k <input name="income" type="number" min="0" step="1" value="95" inputmode="numeric"></label>
+<label>Purpose <select name="purpose"><option value="1">Home purchase</option><option value="31">Refinance</option>
+<option value="32">Cash-out refinance</option></select></label>
+<label>Loan type <select name="loan_type"><option value="1">Conventional</option><option value="2">FHA</option>
+<option value="3">VA</option><option value="4">USDA</option></select></label>
+<label>Property value, $ <input name="property_value" type="number" min="0" step="1000" value="450000"
+inputmode="numeric"></label>
+<output id="try-out" aria-live="polite">Fill in the fields to see which rule fires.</output>
+</form>
+</section>
+
+<section class="gaps" aria-labelledby="gaps-h">
+<h2 id="gaps-h">Where the rules and the bank disagree</h2>
+<p class="col">The rules approved 2,577 applications the bank denied, and denied
+826 it approved. Below: among applications the rules approve, the share the
+bank denied anyway. Dots in red are flagged: a gap of at least 2.0 points against the reference group, with an
+interval that excludes zero.</p>
+<figure>
+<svg class="chart" viewBox="0 0 420 382" role="img" aria-labelledby="race-t race-d">
+<title id="race-t">Unexplained denials by race</title>
+<desc id="race-d">Share of applications the rules approve that the bank denied, 2025, with 95% intervals. Reference White, non-Hispanic: 5.9%.</desc>
+<line class="grid" x1="8.0" x2="8.0" y1="28" y2="360"/>
+<text class="tick" x="8.0" y="376" text-anchor="middle">0%</text>
+<line class="grid" x1="106.7" x2="106.7" y1="28" y2="360"/>
+<text class="tick" x="106.7" y="376" text-anchor="middle">8%</text>
+<line class="grid" x1="205.3" x2="205.3" y1="28" y2="360"/>
+<text class="tick" x="205.3" y="376" text-anchor="middle">16%</text>
+<line class="grid" x1="304.0" x2="304.0" y1="28" y2="360"/>
+<text class="tick" x="304.0" y="376" text-anchor="middle">24%</text>
+<line class="ref" x1="80.5" x2="80.5" y1="22" y2="360"/>
+<text class="tick" x="85.5" y="18">reference 5.9%</text>
+<text class="lab" x="8" y="52.0">White, non-Hispanic</text>
+<line class="ci" x1="76.8" x2="84.3" y1="64.0" y2="64.0"/>
+<circle class="dot ref-dot" cx="80.5" cy="64.0" r="4.5"/>
+<text class="val" x="312" y="68.0">5.9%</text>
+<text class="lab" x="8" y="98.0">Black</text>
+<line class="ci flag" x1="192.6" x2="240.4" y1="110.0" y2="110.0"/>
+<circle class="dot flag" cx="215.4" cy="110.0" r="4.5"/>
+<text class="val flag" x="312" y="114.0">16.8% (+10.9)</text>
+<text class="lab" x="8" y="144.0">Hispanic or Latino</text>
+<line class="ci flag" x1="128.2" x2="155.0" y1="156.0" y2="156.0"/>
+<circle class="dot flag" cx="141.1" cy="156.0" r="4.5"/>
+<text class="val flag" x="312" y="160.0">10.8% (+4.9)</text>
+<text class="lab" x="8" y="190.0">Asian</text>
+<line class="ci" x1="61.4" x2="74.1" y1="202.0" y2="202.0"/>
+<circle class="dot" cx="67.4" cy="202.0" r="4.5"/>
+<text class="val" x="312" y="206.0">4.8% (−1.1)</text>
+<text class="lab" x="8" y="236.0">Joint</text>
+<line class="ci" x1="55.1" x2="84.2" y1="248.0" y2="248.0"/>
+<circle class="dot" cx="68.1" cy="248.0" r="4.5"/>
+<text class="val" x="312" y="252.0">4.9% (−1.0)</text>
+<text class="lab" x="8" y="282.0">Other</text>
+<line class="ci" x1="106.5" x2="229.8" y1="294.0" y2="294.0"/>
+<circle class="dot" cx="157.5" cy="294.0" r="4.5"/>
+<text class="val" x="312" y="298.0">12.1% (+6.2)</text>
+<text class="lab" x="8" y="328.0">Not available</text>
+<line class="ci" x1="83.9" x2="103.7" y1="340.0" y2="340.0"/>
+<circle class="dot" cx="93.2" cy="340.0" r="4.5"/>
+<text class="val" x="312" y="344.0">6.9% (+1.0)</text>
+</svg>
+<figcaption>By race and ethnicity, 2025. Black applicants the rules would approve were denied
+16.8% of the time, against 5.9%
+for White applicants. "Other" has 186 applications, too few to flag.</figcaption>
+</figure>
+<figure>
+<svg class="chart" viewBox="0 0 420 290" role="img" aria-labelledby="band-t band-d">
+<title id="band-t">Unexplained denials by income band</title>
+<desc id="band-d">Share of applications the rules approve that the bank denied, 2025, with 95% intervals. Reference Upper, 120%+: 5.1%.</desc>
+<line class="grid" x1="8.0" x2="8.0" y1="28" y2="268"/>
+<text class="tick" x="8.0" y="284" text-anchor="middle">0%</text>
+<line class="grid" x1="106.7" x2="106.7" y1="28" y2="268"/>
+<text class="tick" x="106.7" y="284" text-anchor="middle">8%</text>
+<line class="grid" x1="205.3" x2="205.3" y1="28" y2="268"/>
+<text class="tick" x="205.3" y="284" text-anchor="middle">16%</text>
+<line class="grid" x1="304.0" x2="304.0" y1="28" y2="268"/>
+<text class="tick" x="304.0" y="284" text-anchor="middle">24%</text>
+<line class="ref" x1="70.4" x2="70.4" y1="22" y2="268"/>
+<text class="tick" x="75.4" y="18">reference 5.1%</text>
+<text class="lab" x="8" y="52.0">Upper, 120%+</text>
+<line class="ci" x1="67.0" x2="74.1" y1="64.0" y2="64.0"/>
+<circle class="dot ref-dot" cx="70.4" cy="64.0" r="4.5"/>
+<text class="val" x="312" y="68.0">5.1%</text>
+<text class="lab" x="8" y="98.0">Middle, 80–120%</text>
+<line class="ci" x1="85.8" x2="100.0" y1="110.0" y2="110.0"/>
+<circle class="dot" cx="92.6" cy="110.0" r="4.5"/>
+<text class="val" x="312" y="114.0">6.9% (+1.8)</text>
+<text class="lab" x="8" y="144.0">Moderate, 50–80%</text>
+<line class="ci flag" x1="119.0" x2="137.3" y1="156.0" y2="156.0"/>
+<circle class="dot flag" cx="127.8" cy="156.0" r="4.5"/>
+<text class="val flag" x="312" y="160.0">9.7% (+4.7)</text>
+<text class="lab" x="8" y="190.0">Low, under 50%</text>
+<line class="ci flag" x1="139.2" x2="171.4" y1="202.0" y2="202.0"/>
+<circle class="dot flag" cx="154.5" cy="202.0" r="4.5"/>
+<text class="val flag" x="312" y="206.0">11.9% (+6.8)</text>
+<text class="lab" x="8" y="236.0">Income unknown</text>
+<line class="ci" x1="72.5" x2="115.3" y1="248.0" y2="248.0"/>
+<circle class="dot" cx="91.5" cy="248.0" r="4.5"/>
+<text class="val" x="312" y="252.0">6.8% (+1.7)</text>
+</svg>
+<figcaption>By income against the area median, 2025. The 2024 fit shows the same pattern.</figcaption>
+</figure>
+
+<h3>What the bank said when the rules disagreed</h3>
+<p class="col">First denial reason, 2025. When the rules agree with a denial, the bank almost always cites DTI. When they
+don't, it cites collateral, credit history and verification: the appraisal, the credit file and the paperwork, all
+missing from public HMDA.</p>
+<div class="table-wrap narrow"><table>
+<thead><tr><th scope="col">Reason</th><th scope="col" class="num">Rules agree</th>
+<th scope="col" class="num">Rules approve</th></tr></thead>
+<tbody>
+<tr><th scope="row">Collateral</th><td class="num">2.9%</td><td class="num hot">38.4%</td></tr>
+<tr><th scope="row">Credit history</th><td class="num">5.9%</td><td class="num hot">21.0%</td></tr>
+<tr><th scope="row">Unverifiable information</th><td class="num">6.8%</td><td class="num hot">17.3%</td></tr>
+<tr><th scope="row">Other</th><td class="num">3.0%</td><td class="num">9.9%</td></tr>
+<tr><th scope="row">Insufficient cash</th><td class="num">0.8%</td><td class="num">8.1%</td></tr>
+<tr><th scope="row">Debt-to-income ratio</th><td class="num">75.1%</td><td class="num">2.8%</td></tr>
+<tr><th scope="row">Application incomplete</th><td class="num">5.2%</td><td class="num">2.2%</td></tr>
+<tr><th scope="row">Employment history</th><td class="num">0.2%</td><td class="num">0.3%</td></tr>
+<tr><th scope="row">Mortgage insurance denied</th><td class="num">0.0%</td><td class="num">0.0%</td></tr>
+</tbody></table></div>
+<p class="note col"><strong>How to read a flag.</strong> HMDA has no credit score, assets, employment record or appraisal
+detail. A flag marks where a fair-lending review would look first. It is not a finding of discrimination.</p>
+</section>
+
+</main>
+<footer>
+<p>Data: public HMDA loan/application register, FFIEC / CFPB <a href="https://ffiec.cfpb.gov/data-browser/">Data Browser</a>, U.S. Bank National
+Association (LEI 6BYL5QZYBDK8S7L73M02), 2024 and 2025. Closed-end, first-lien, owner-occupied, site-built 1–4 unit
+purchase and refinance applications with a decision. Only aggregates are shown.</p>
+<p>By Medhansh Shekhawat · <a href="https://github.com/Ghostboy789/policy-mirror">GitHub</a> ·
+<a href="https://www.linkedin.com/in/medhansh-shekhawat">LinkedIn</a> · Portfolio analysis, not legal or credit advice.</p>
+</footer>
+<script>
+(() => {
+  const rules = [{"node":3,"splits":[["dti","<=",52.0],["income","<=",28.5]],"decision":"deny"},{"node":5,"splits":[["dti","<=",52.0],["income",">",28.5],["purpose","<=",31.5]],"decision":"approve"},{"node":6,"splits":[["dti","<=",52.0],["income",">",28.5],["purpose",">",31.5]],"decision":"approve"},{"node":9,"splits":[["dti",">",52.0],["loan_type","<=",1.5],["property_value","<=",1540000.0]],"decision":"deny"},{"node":10,"splits":[["dti",">",52.0],["loan_type","<=",1.5],["property_value",">",1540000.0]],"decision":"deny"},{"node":8,"splits":[["dti",">",52.0],["loan_type",">",1.5]],"decision":"deny"}];
+  const test = {"3":[433,0.5404],"5":[35406,0.0567],"6":[3698,0.1536],"9":[1133,0.925],"10":[562,0.5534],"8":[549,0.4699]};
+  const form = document.getElementById("try"), out = document.getElementById("try-out");
+  const rows = [...document.querySelectorAll(".rules tbody tr")];
+  function run() {
+    const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, Number(x)]));
+    const hit = rules.find(r => r.splits.every(([f, op, t]) => op === ">" ? v[f] > t : v[f] <= t));
+    rows.forEach(tr => tr.classList.toggle("on", Number(tr.dataset.node) === hit.node));
+    const i = rules.indexOf(hit) + 1, [n, p] = test[hit.node];
+    out.textContent = `Rule ${i} fires: the rules say ${hit.decision}. In 2025 the bank denied `
+      + `${(p * 100).toFixed(1)}% of the ${n.toLocaleString("en-US")} applications that landed here.`;
+  }
+  form.addEventListener("input", run);
+  run();
+})();
+</script>
+</body>
+</html>

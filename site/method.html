@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Mirror: method</title>
+<meta name="description" content="How the six-rule policy test was set up and run.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead"><a class="mark" href="index.html">Policy Mirror</a><nav><a href="index.html">Result</a><a href="method.html" aria-current="page">Method</a></nav></header>
+<main>
+
+<section class="lede short">
+<p class="kicker">Method</p>
+<h1>Plan first, data second, one look at 2025.</h1>
+<p class="col">The full pre-registered plan is <a href="https://github.com/Ghostboy789/policy-mirror/blob/main/PLAN.md">PLAN.md</a>. It was committed
+before the 2025 file was downloaded; the rules were frozen with a hash of the tree and of the 2025 file before any
+2025 decision was read; the test then ran once and its result can't be overwritten.</p>
+</section>
+<section>
+<h2>Scope</h2>
+<p class="col">130,482 decided 2024 records narrow to 42,349 in scope;
+126,933 2025 records narrow to 41,781. In scope: closed-end, first lien,
+principal residence, site-built 1–4 units, purchase, refinance or cash-out refinance. Withdrawn and incomplete files are
+out, because the bank never decided them.</p>
+<h2>Baselines on 2025</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Method</th><th scope="col" class="num">Agreement</th><th scope="col" class="num">95%
+interval (wider)</th><th scope="col" class="num">Kappa</th><th scope="col" class="num">Deny rate</th></tr></thead>
+<tbody>
+<tr class="me"><th scope="row">Six rules (frozen 2024)</th><td class="num">91.86%</td><td class="num">91.36% – 92.33%</td><td class="num">0.48</td><td class="num">6.4%</td></tr>
+<tr><th scope="row">Approve everyone</th><td class="num">89.40%</td><td class="num">88.78% – 89.98%</td><td class="num">0.00</td><td class="num">0.0%</td></tr>
+<tr><th scope="row">One rule: DTI 50% or more</th><td class="num">91.77%</td><td class="num">91.29% – 92.21%</td><td class="num">0.45</td><td class="num">5.4%</td></tr>
+<tr><th scope="row">Unrestricted boosted model</th><td class="num">92.82%</td><td class="num">92.40% – 93.23%</td><td class="num">0.53</td><td class="num">5.8%</td></tr>
+</tbody></table></div>
+<p class="col">The bank denied 10.6%. Six rules beat one rule by +0.09
+points; the boosted model beats the six rules by +0.96. Refitting the same six-leaf
+method on 2025 itself scores 91.93%, so the 2024 rules lost almost nothing
+to drift.</p>
+<h2>Intervals</h2>
+<p class="col">Two 95% intervals for agreement, and the pass rule uses the wider one: a Wilson interval treating
+applications as independent (91.59% to 92.11%), and a bootstrap
+that resamples whole counties, 2,000 draws, seed 2024 (91.36% to
+92.33%). Kappa's interval comes from the same county bootstrap. Group gaps use
+Newcombe's interval for a difference of two proportions.</p>
+<h2>Power check</h2>
+<p class="col">Before the freeze, on 2024 only: fit on a random half, score the other, and scale the county-bootstrap
+half-width to the 2025 row count. Expected half-width 0.48 points of
+agreement and 0.017 of kappa, under the 1.0 and 0.05 limits, so noise alone could
+not decide the test.</p>
+<h2>Fields</h2>
+<p class="col">Used: DTI, combined LTV, income, loan amount, property value, loan-to-income, term, purpose, loan type,
+conforming, preapproval requested, applied direct. Blank values take the 2024 median, so no rule can key on a blank.
+Never used: race, ethnicity, sex, age, any geography, tract demographics, AUS type, denial reasons, and every field that
+exists only after a decision (rate, costs, purchaser).</p>
+<h2>Limits</h2>
+<p class="col">HMDA has no repayment outcome, so this says what the policy looks like, not whether it is good. There is
+no credit score, which is why credit history dominates the disagreements. The lender was picked on 2024 fits so that
+the test could go either way, and the plan says so. One bank, one product scope, two years.</p>
+</section>
+
+</main>
+<footer>
+<p>Data: public HMDA loan/application register, FFIEC / CFPB <a href="https://ffiec.cfpb.gov/data-browser/">Data Browser</a>, U.S. Bank National
+Association (LEI 6BYL5QZYBDK8S7L73M02), 2024 and 2025. Closed-end, first-lien, owner-occupied, site-built 1–4 unit
+purchase and refinance applications with a decision. Only aggregates are shown.</p>
+<p>By Medhansh Shekhawat · <a href="https://github.com/Ghostboy789/policy-mirror">GitHub</a> ·
+<a href="https://www.linkedin.com/in/medhansh-shekhawat">LinkedIn</a> · Portfolio analysis, not legal or credit advice.</p>
+</footer>
+</body>
+</html>
