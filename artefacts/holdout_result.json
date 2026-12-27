@@ -1,0 +1,365 @@
+{
+  "verdict": "PASS",
+  "checks": {
+    "agreement_at_bar": true,
+    "agreement_floor": true,
+    "kappa_floor": true
+  },
+  "test_year": 2025,
+  "test_rows": 41781,
+  "bank_deny_rate": 10.6,
+  "scores": {
+    "rules": {
+      "agreement": 91.86,
+      "kappa": 0.4795,
+      "rules_deny_rate": 6.41,
+      "wilson": [
+        91.59,
+        92.11
+      ],
+      "county_bootstrap": [
+        91.36,
+        92.33
+      ],
+      "wider_interval": [
+        91.36,
+        92.33
+      ],
+      "wider_is": "county_bootstrap",
+      "kappa_interval": [
+        0.4598,
+        0.4981
+      ],
+      "confusion": {
+        "both_deny": 1851,
+        "rules_deny_bank_approve": 826,
+        "rules_approve_bank_deny": 2577,
+        "both_approve": 36527
+      }
+    },
+    "approve_everyone": {
+      "agreement": 89.4,
+      "kappa": 0.0,
+      "rules_deny_rate": 0.0,
+      "wilson": [
+        89.1,
+        89.69
+      ],
+      "county_bootstrap": [
+        88.78,
+        89.98
+      ],
+      "wider_interval": [
+        88.78,
+        89.98
+      ],
+      "wider_is": "county_bootstrap",
+      "kappa_interval": [
+        0.0,
+        0.0
+      ],
+      "confusion": {
+        "both_deny": 0,
+        "rules_deny_bank_approve": 0,
+        "rules_approve_bank_deny": 4428,
+        "both_approve": 37353
+      }
+    },
+    "one_rule": {
+      "agreement": 91.77,
+      "kappa": 0.4452,
+      "rules_deny_rate": 5.37,
+      "wilson": [
+        91.5,
+        92.03
+      ],
+      "county_bootstrap": [
+        91.29,
+        92.21
+      ],
+      "wider_interval": [
+        91.29,
+        92.21
+      ],
+      "wider_is": "county_bootstrap",
+      "kappa_interval": [
+        0.4256,
+        0.4635
+      ],
+      "confusion": {
+        "both_deny": 1617,
+        "rules_deny_bank_approve": 627,
+        "rules_approve_bank_deny": 2811,
+        "both_approve": 36726
+      }
+    },
+    "boosted": {
+      "agreement": 92.82,
+      "kappa": 0.5261,
+      "rules_deny_rate": 5.76,
+      "wilson": [
+        92.57,
+        93.07
+      ],
+      "county_bootstrap": [
+        92.4,
+        93.23
+      ],
+      "wider_interval": [
+        92.4,
+        93.23
+      ],
+      "wider_is": "county_bootstrap",
+      "kappa_interval": [
+        0.5067,
+        0.5439
+      ],
+      "confusion": {
+        "both_deny": 1919,
+        "rules_deny_bank_approve": 489,
+        "rules_approve_bank_deny": 2509,
+        "both_approve": 36864
+      }
+    }
+  },
+  "per_rule": [
+    {
+      "node": 3,
+      "conditions": [
+        "DTI under 50%",
+        "income at most $28k"
+      ],
+      "decision": "deny",
+      "rows": 482,
+      "deny_share": 0.5664,
+      "test_rows": 433,
+      "test_bank_deny_share": 0.5404
+    },
+    {
+      "node": 5,
+      "conditions": [
+        "DTI under 50%",
+        "income above $28k",
+        "purpose is home purchase or refinance"
+      ],
+      "decision": "approve",
+      "rows": 36537,
+      "deny_share": 0.0635,
+      "test_rows": 35406,
+      "test_bank_deny_share": 0.0567
+    },
+    {
+      "node": 6,
+      "conditions": [
+        "DTI under 50%",
+        "income above $28k",
+        "purpose is cash-out refinance"
+      ],
+      "decision": "approve",
+      "rows": 3027,
+      "deny_share": 0.2174,
+      "test_rows": 3698,
+      "test_bank_deny_share": 0.1536
+    },
+    {
+      "node": 9,
+      "conditions": [
+        "DTI 50% or more",
+        "property value at most $1,540,000",
+        "loan type is conventional"
+      ],
+      "decision": "deny",
+      "rows": 1231,
+      "deny_share": 0.9399,
+      "test_rows": 1133,
+      "test_bank_deny_share": 0.925
+    },
+    {
+      "node": 10,
+      "conditions": [
+        "DTI 50% or more",
+        "property value above $1,540,000",
+        "loan type is conventional"
+      ],
+      "decision": "deny",
+      "rows": 438,
+      "deny_share": 0.621,
+      "test_rows": 562,
+      "test_bank_deny_share": 0.5534
+    },
+    {
+      "node": 8,
+      "conditions": [
+        "DTI 50% or more",
+        "loan type is FHA or VA or USDA"
+      ],
+      "decision": "deny",
+      "rows": 634,
+      "deny_share": 0.5442,
+      "test_rows": 549,
+      "test_bank_deny_share": 0.4699
+    }
+  ],
+  "diagnostic_refit_2025": {
+    "agreement": 91.93,
+    "kappa": 0.448,
+    "rules": [
+      {
+        "node": 3,
+        "conditions": [
+          "DTI under 50%",
+          "income at most $28k"
+        ],
+        "rows": 433,
+        "deny_share": 0.5404,
+        "decision": "deny",
+        "splits": [
+          [
+            "dti",
+            "<=",
+            52.0
+          ],
+          [
+            "income",
+            "<=",
+            28.5
+          ]
+        ]
+      },
+      {
+        "node": 9,
+        "conditions": [
+          "DTI under 50%",
+          "income above $28k",
+          "purpose is home purchase or refinance"
+        ],
+        "rows": 35406,
+        "deny_share": 0.0567,
+        "decision": "approve",
+        "splits": [
+          [
+            "dti",
+            "<=",
+            52.0
+          ],
+          [
+            "income",
+            ">",
+            28.5
+          ],
+          [
+            "purpose",
+            "<=",
+            31.5
+          ]
+        ]
+      },
+      {
+        "node": 10,
+        "conditions": [
+          "DTI under 50%",
+          "income above $28k",
+          "purpose is cash-out refinance"
+        ],
+        "rows": 3698,
+        "deny_share": 0.1536,
+        "decision": "approve",
+        "splits": [
+          [
+            "dti",
+            "<=",
+            52.0
+          ],
+          [
+            "income",
+            ">",
+            28.5
+          ],
+          [
+            "purpose",
+            ">",
+            31.5
+          ]
+        ]
+      },
+      {
+        "node": 7,
+        "conditions": [
+          "DTI 50% or more",
+          "property value at most $1,645,000",
+          "loan type is conventional"
+        ],
+        "rows": 1152,
+        "deny_share": 0.9245,
+        "decision": "deny",
+        "splits": [
+          [
+            "dti",
+            ">",
+            52.0
+          ],
+          [
+            "loan_type",
+            "<=",
+            1.5
+          ],
+          [
+            "property_value",
+            "<=",
+            1645000.0
+          ]
+        ]
+      },
+      {
+        "node": 8,
+        "conditions": [
+          "DTI 50% or more",
+          "property value above $1,645,000",
+          "loan type is conventional"
+        ],
+        "rows": 543,
+        "deny_share": 0.5414,
+        "decision": "deny",
+        "splits": [
+          [
+            "dti",
+            ">",
+            52.0
+          ],
+          [
+            "loan_type",
+            "<=",
+            1.5
+          ],
+          [
+            "property_value",
+            ">",
+            1645000.0
+          ]
+        ]
+      },
+      {
+        "node": 6,
+        "conditions": [
+          "DTI 50% or more",
+          "loan type is FHA or VA or USDA"
+        ],
+        "rows": 549,
+        "deny_share": 0.4699,
+        "decision": "approve",
+        "splits": [
+          [
+            "dti",
+            ">",
+            52.0
+          ],
+          [
+            "loan_type",
+            ">",
+            1.5
+          ]
+        ]
+      }
+    ]
+  }
+}
