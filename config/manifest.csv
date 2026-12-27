@@ -1,0 +1,3 @@
+file,year,lei,bytes,rows,sha256,url
+hmda_2024_6BYL5QZYBDK8S7L73M02.csv,2024,6BYL5QZYBDK8S7L73M02,49646402,130482,9a0699475786a962a1a002b330b719efd09065db292b381c38fcf80a7a5633e9,"https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?years=2024&leis=6BYL5QZYBDK8S7L73M02&actions_taken=1,2,3"
+hmda_2025_6BYL5QZYBDK8S7L73M02.csv,2025,6BYL5QZYBDK8S7L73M02,48334624,126933,1e67e971b60fa9cd961f2bd48dd48cb1cb48e951caf54e4258185cd1c4c35f3b,"https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?years=2025&leis=6BYL5QZYBDK8S7L73M02&actions_taken=1,2,3"

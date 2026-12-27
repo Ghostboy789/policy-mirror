@@ -176,3 +176,7 @@ How to read a flag: among applicants the six rules would approve, the bank denie
 | 11 | Checks | `make check` | ruff and pytest pass from a clean clone |
 
 Nothing goes public (repo, push, deploy, post) without Medhansh's yes.
+
+## Amendment 1 (27 Dec 2026, before freezing; no frozen number changes)
+
+The lender-scouting table in section 2 was computed without the first-lien filter. With the full section 3 scope, U.S. Bank has 42,349 in-scope decisions in 2024 and 41,781 in 2025 (`artefacts/scope.json`, counted from scope fields only). It still meets the 40,000 floor, so the pick stands. The table is kept as it was run.

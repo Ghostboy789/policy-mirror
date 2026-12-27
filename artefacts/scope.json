@@ -1,0 +1,60 @@
+{
+  "hmda_2024_6BYL5QZYBDK8S7L73M02.csv": {
+    "funnel": {
+      "all rows": 130482,
+      "action_taken": 130482,
+      "open-end_line_of_credit": 79685,
+      "business_or_commercial_purpose": 75934,
+      "reverse_mortgage": 75934,
+      "lien_status": 50154,
+      "occupancy_type": 47331,
+      "construction_method": 46543,
+      "total_units": 46543,
+      "loan_purpose": 42349
+    },
+    "in_scope": 42349,
+    "blank_rates": {
+      "dti": 0.0014,
+      "cltv": 0.0044,
+      "income": 0.0179,
+      "loan_amount": 0.0,
+      "property_value": 0.0042,
+      "loan_to_income": 0.0242,
+      "loan_term": 0.0,
+      "purpose": 0.0,
+      "loan_type": 0.0,
+      "conforming": 0.0,
+      "preapproval": 0.0,
+      "direct": 0.0
+    }
+  },
+  "hmda_2025_6BYL5QZYBDK8S7L73M02.csv": {
+    "funnel": {
+      "all rows": 126933,
+      "action_taken": 126933,
+      "open-end_line_of_credit": 76642,
+      "business_or_commercial_purpose": 72428,
+      "reverse_mortgage": 72428,
+      "lien_status": 49592,
+      "occupancy_type": 46599,
+      "construction_method": 45810,
+      "total_units": 45810,
+      "loan_purpose": 41781
+    },
+    "in_scope": 41781,
+    "blank_rates": {
+      "dti": 0.0025,
+      "cltv": 0.005,
+      "income": 0.0197,
+      "loan_amount": 0.0,
+      "property_value": 0.0049,
+      "loan_to_income": 0.0262,
+      "loan_term": 0.0,
+      "purpose": 0.0,
+      "loan_type": 0.0,
+      "conforming": 0.0,
+      "preapproval": 0.0,
+      "direct": 0.0
+    }
+  }
+}
