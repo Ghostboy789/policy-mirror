@@ -1,0 +1,158 @@
+[
+  {
+    "node": 3,
+    "conditions": [
+      "DTI under 50%",
+      "income at most $28k"
+    ],
+    "rows": 482,
+    "deny_share": 0.5664,
+    "decision": "deny",
+    "splits": [
+      [
+        "dti",
+        "<=",
+        52.0
+      ],
+      [
+        "income",
+        "<=",
+        28.5
+      ]
+    ]
+  },
+  {
+    "node": 5,
+    "conditions": [
+      "DTI under 50%",
+      "income above $28k",
+      "purpose is home purchase or refinance"
+    ],
+    "rows": 36537,
+    "deny_share": 0.0635,
+    "decision": "approve",
+    "splits": [
+      [
+        "dti",
+        "<=",
+        52.0
+      ],
+      [
+        "income",
+        ">",
+        28.5
+      ],
+      [
+        "purpose",
+        "<=",
+        31.5
+      ]
+    ]
+  },
+  {
+    "node": 6,
+    "conditions": [
+      "DTI under 50%",
+      "income above $28k",
+      "purpose is cash-out refinance"
+    ],
+    "rows": 3027,
+    "deny_share": 0.2174,
+    "decision": "approve",
+    "splits": [
+      [
+        "dti",
+        "<=",
+        52.0
+      ],
+      [
+        "income",
+        ">",
+        28.5
+      ],
+      [
+        "purpose",
+        ">",
+        31.5
+      ]
+    ]
+  },
+  {
+    "node": 9,
+    "conditions": [
+      "DTI 50% or more",
+      "property value at most $1,540,000",
+      "loan type is conventional"
+    ],
+    "rows": 1231,
+    "deny_share": 0.9399,
+    "decision": "deny",
+    "splits": [
+      [
+        "dti",
+        ">",
+        52.0
+      ],
+      [
+        "loan_type",
+        "<=",
+        1.5
+      ],
+      [
+        "property_value",
+        "<=",
+        1540000.0
+      ]
+    ]
+  },
+  {
+    "node": 10,
+    "conditions": [
+      "DTI 50% or more",
+      "property value above $1,540,000",
+      "loan type is conventional"
+    ],
+    "rows": 438,
+    "deny_share": 0.621,
+    "decision": "deny",
+    "splits": [
+      [
+        "dti",
+        ">",
+        52.0
+      ],
+      [
+        "loan_type",
+        "<=",
+        1.5
+      ],
+      [
+        "property_value",
+        ">",
+        1540000.0
+      ]
+    ]
+  },
+  {
+    "node": 8,
+    "conditions": [
+      "DTI 50% or more",
+      "loan type is FHA or VA or USDA"
+    ],
+    "rows": 634,
+    "deny_share": 0.5442,
+    "decision": "deny",
+    "splits": [
+      [
+        "dti",
+        ">",
+        52.0
+      ],
+      [
+        "loan_type",
+        ">",
+        1.5
+      ]
+    ]
+  }
+]

@@ -17,7 +17,7 @@ ART = ROOT / "artefacts"
 PURPOSE = {1: "home purchase", 31: "refinance", 32: "cash-out refinance"}
 LOAN_TYPE = {1: "conventional", 2: "FHA", 3: "VA", 4: "USDA"}
 UNIT = {"dti": "%", "cltv": "%", "income": "k", "loan_amount": "", "property_value": "", "loan_term": " months"}
-LABEL = {"dti": "DTI", "cltv": "CLTV", "income": "income $", "loan_amount": "loan $", "property_value": "property $",
+LABEL = {"dti": "DTI", "cltv": "CLTV", "income": "income", "loan_amount": "loan amount", "property_value": "property value",
          "loan_to_income": "loan-to-income", "loan_term": "term"}
 
 
@@ -53,13 +53,21 @@ def condition(name, op, thr):
         keep = [v for k, v in codes.items() if (k > thr) == (op == ">")]
         return f"{name.replace('_', ' ')} is " + " or ".join(keep)
     lab, unit = LABEL[name], UNIT.get(name, "")
+    if name == "dti":  # reported DTI is banded below 36 and above 49, so name the band edge the cut falls on
+        edges = [(15, 20), (25, 20), (33, 30)] + [(v, v) for v in range(36, 50)] + [(55, 50), (65, 60)]
+        nxt = next(e for v, e in edges if v > thr)
+        if nxt == 20 and thr < 15:
+            return "DTI 20% or more" if op == ">" else "DTI under 20%"
+        return f"DTI {nxt}% or more" if op == ">" else f"DTI under {nxt}%"
+    if name == "income" and abs(thr - round(thr)) == 0.5:
+        return f"income {'above' if op == '>' else 'at most'} ${math.floor(thr)}k"
     if name == "loan_to_income":
         return f"{lab} {'above' if op == '>' else 'at most'} {thr:.2f}"
     if name in ("dti", "cltv", "loan_term", "income") and abs(thr - round(thr)) == 0.5:
         n = math.floor(thr) + (1 if op == ">" else 0)
         return f"{lab} {'at least' if op == '>' else 'at most'} {n:,}{unit}"
     if name in ("loan_amount", "property_value"):
-        return f"{lab} {'above' if op == '>' else 'at most'} {thr:,.0f}"
+        return f"{lab} {'above' if op == '>' else 'at most'} ${thr:,.0f}"
     return f"{lab} {'above' if op == '>' else 'at most'} {thr:,.2f}{unit}"
 
 
@@ -120,7 +128,7 @@ def power_check(raw_dir):
 def freeze(raw_dir, model_path):
     if (ART / "frozen.json").exists():
         sys.exit("frozen.json exists: the rules are already frozen")
-    df, x, y, medians = train_frame(raw_dir)
+    _df, x, y, medians = train_frame(raw_dir)
     names = list(x.columns)
     six = tree(len(x), CFG["max_leaves"]).fit(x, y)
     one = tree(len(x), 2).fit(x, y)
@@ -137,7 +145,7 @@ def freeze(raw_dir, model_path):
         train[k] = {"agreement": round(float(ag) * 100, 2), "kappa": round(float(kap), 3),
                     "deny_rate": round(float(pred.mean()) * 100, 2)}
     frozen = {
-        "lender_lei": CFG["lei"], "train_rows": int(len(y)), "train_deny_rate": round(float(y.mean()) * 100, 2),
+        "lender_lei": CFG["lei"], "train_rows": len(y), "train_deny_rate": round(float(y.mean()) * 100, 2),
         "rules": rules(six, names), "rules_tree_sha256": tree_hash(six), "one_rule_tree_sha256": tree_hash(one),
         "models_pickle_sha256": hashlib.sha256(blob).hexdigest(), "medians_2024": medians,
         "train_fit": train,

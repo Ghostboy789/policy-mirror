@@ -35,7 +35,7 @@ def read(path):
 def scope(raw):
     """In-scope rows and the funnel of rows left after each filter."""
     keep = pd.Series(True, index=raw.index)
-    funnel = {"all rows": int(len(raw))}
+    funnel = {"all rows": len(raw)}
     for col, ok in SCOPE:
         keep &= raw[col].isin(ok)
         funnel[col] = int(keep.sum())
@@ -114,5 +114,5 @@ if __name__ == "__main__":
     out = {}
     for p in sys.argv[2:]:
         d, funnel = scope(read(p))
-        out[Path(p).name] = {"funnel": funnel, "in_scope": int(len(d)), "blank_rates": blank_rates(d)}
+        out[Path(p).name] = {"funnel": funnel, "in_scope": len(d), "blank_rates": blank_rates(d)}
     Path(sys.argv[1]).write_text(json.dumps(out, indent=2) + "\n")
